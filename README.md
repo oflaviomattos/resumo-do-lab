@@ -319,4 +319,11 @@ Portanto, a disponibilidade combinada será inferior à disponibilidade individu
 | SLA | Disponibilidade contratual | Compromisso formal de disponibilidade. |
 | SLA Composto | Combinação | Disponibilidade de uma solução com vários serviços. |
 
-**Objetivo dos estudos:** Compreender os conceitos fundamentais de computação em nuvem, os modelos de implantação, os benefícios do Azure e os principais termos cobrados na certificação Microsoft AZ-900.
+
+## 📸 HandsOn
+
+### Captura 01
+![Captura 01](images/Capturar01.PNG)
+
+### Captura 02
+![Captura 02](images/Capturar02.PNG)
