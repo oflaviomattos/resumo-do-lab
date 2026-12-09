@@ -327,3 +327,34 @@ Portanto, a disponibilidade combinada será inferior à disponibilidade individu
 
 ### Captura 02
 ![Captura 02](images/Capturar02.PNG)
+
+
+## Comparação entre os Modelos de Serviço em Nuvem
+
+### IaaS (Infrastructure as a Service)
+- É o modelo de serviço em nuvem que oferece maior flexibilidade e controle sobre a infraestrutura.
+- O cliente configura e gerencia os recursos necessários para executar suas aplicações, como máquinas virtuais, sistemas operacionais, armazenamento e redes.
+- O provedor é responsável pela infraestrutura física, como servidores e datacenters.
+
+### PaaS (Platform as a Service)
+- Focado no desenvolvimento, teste e implantação de aplicações.
+- O provedor gerencia a infraestrutura e a plataforma, incluindo sistemas operacionais, ambientes de execução e ferramentas.
+- O desenvolvedor concentra seus esforços no código e nas funcionalidades da aplicação, sem precisar administrar a infraestrutura subjacente.
+
+### SaaS (Software as a Service)
+- Modelo em que o software é disponibilizado pela internet, geralmente por meio de um navegador ou aplicativo.
+- O provedor é responsável pelo gerenciamento, manutenção e atualização do software.
+- Os usuários normalmente pagam pelo serviço por meio de assinaturas ou licenças, podendo existir também modelos de pagamento conforme o uso.
+
+### Resumo para a prova AZ-900
+
+| Modelo | Principal responsabilidade do cliente |
+|---|---|
+| **IaaS** | Gerenciar sistemas operacionais, aplicações e configurações. |
+| **PaaS** | Desenvolver e gerenciar suas aplicações e dados. |
+| **SaaS** | Utilizar o software disponibilizado pelo provedor. |
+
+**Dica para memorizar:**
+- IaaS = Maior controle e flexibilidade.
+- PaaS = Foco no desenvolvimento.
+- SaaS = Foco na utilização do software.
