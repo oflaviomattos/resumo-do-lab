@@ -1,5 +1,7 @@
 # Microsoft Azure AZ-900 — Resumo de Computação em Nuvem
 
+# Modulo 01
+
 ## 1. Definição de Computação em Nuvem
 
 É a entrega de recursos de TI (servidores, armazenamento, bancos de dados e softwares) sob demanda pela internet, com pagamento conforme o uso.
@@ -358,3 +360,245 @@ Portanto, a disponibilidade combinada será inferior à disponibilidade individu
 - IaaS = Maior controle e flexibilidade.
 - PaaS = Foco no desenvolvimento.
 - SaaS = Foco na utilização do software.
+
+# 7. Componentes de Arquitetura do Azure
+
+A arquitetura do Azure é organizada em uma hierarquia lógica que permite criar, agrupar, administrar e controlar recursos de nuvem. Essa estrutura facilita a organização de projetos, o gerenciamento de custos, o controle de acesso e a aplicação de políticas de governança.
+
+## 7.1. Arquitetura Lógica do Azure
+
+### Recursos (Resources)
+
+São os componentes individuais que podem ser criados e gerenciados no Azure.
+
+**Exemplos:**
+- Máquinas Virtuais (Virtual Machines).
+- Contas de Armazenamento (Storage Accounts).
+- Redes Virtuais (Virtual Networks).
+- Bancos de Dados SQL (Azure SQL Database).
+- Serviços de Aplicativos (App Services).
+
+### Grupos de Recursos (Resource Groups)
+
+São contêineres lógicos utilizados para organizar recursos relacionados a um mesmo projeto, aplicação ou ciclo de vida.
+
+**Regras importantes para a prova AZ-900:**
+
+- Todo recurso pertence a apenas um grupo de recursos por vez.
+- O nome de um grupo de recursos não pode ser alterado após sua criação.
+- Os recursos de um grupo podem estar localizados em regiões diferentes da região associada ao grupo de recursos.
+- A maioria dos recursos pode ser movida entre grupos de recursos, embora existam exceções.
+- Ao excluir um grupo de recursos, os recursos contidos nele também são excluídos.
+- Grupos de recursos não podem ser aninhados, ou seja, não é possível colocar um grupo de recursos dentro de outro.
+
+### Assinaturas (Subscriptions)
+
+São unidades lógicas que agrupam grupos de recursos e permitem organizar o ambiente Azure.
+
+Uma assinatura está associada a um diretório do Microsoft Entra ID, que controla a identidade e o acesso dos usuários.
+
+Uma organização pode possuir várias assinaturas para separar ambientes, departamentos ou projetos.
+
+**Principais finalidades:**
+
+**1. Limite de Cobrança (Billing Boundary)**
+- Permite separar custos e faturas por assinatura.
+- Facilita o controle financeiro de departamentos, projetos e ambientes.
+
+**2. Limite de Controle de Acesso (Access Control Boundary)**
+- Permite controlar quem pode criar, visualizar ou gerenciar recursos dentro da assinatura.
+- Possibilita aplicar permissões utilizando o Azure RBAC.
+
+### Grupos de Gerenciamento (Management Groups)
+
+São estruturas hierárquicas utilizadas para organizar várias assinaturas do Azure.
+
+Permitem aplicar políticas de governança e permissões em diferentes assinaturas de maneira centralizada.
+
+**Principais características:**
+- Agrupam várias assinaturas.
+- Permitem aplicar políticas do Azure Policy em escala.
+- Facilitam a administração de permissões e controles de acesso.
+- Podem organizar assinaturas em uma hierarquia.
+
+## 7.2. Hierarquia de Organização do Azure
+
+A hierarquia lógica do Azure segue esta estrutura, de cima para baixo:
+
+1. Grupos de Gerenciamento (Management Groups).
+2. Assinaturas (Subscriptions).
+3. Grupos de Recursos (Resource Groups).
+4. Recursos (Resources).
+
+### Diagrama da hierarquia
+
+```mermaid
+flowchart TD
+    A["Grupo de Gerenciamento<br/>Management Group"]
+    B["Assinatura A"]
+    C["Assinatura B"]
+    D["Grupo de Recursos 1"]
+    E["Grupo de Recursos 2"]
+    F["Grupo de Recursos 3"]
+    G["Máquina Virtual"]
+    H["Conta de Armazenamento"]
+    I["Banco de Dados SQL"]
+    J["Rede Virtual"]
+
+    A --> B
+    A --> C
+    B --> D
+    B --> E
+    C --> F
+    D --> G
+    D --> H
+    E --> I
+    F --> J
+```
+
+### Dica de prova AZ-900
+
+| Necessidade apresentada na questão | Resposta |
+|---|---|
+| Separar faturas por departamento ou projeto | Assinaturas |
+| Aplicar políticas em várias assinaturas | Grupos de Gerenciamento |
+| Organizar recursos de uma aplicação | Grupos de Recursos |
+| Criar uma máquina virtual ou banco de dados | Recursos |
+| Controlar permissões de acesso aos recursos | Azure RBAC |
+
+**Atenção:** grupos de recursos não podem ser aninhados. A hierarquia é formada por grupos de gerenciamento, assinaturas, grupos de recursos e recursos.
+
+---
+
+## 7.3. Infraestrutura Global do Azure
+
+A Microsoft possui uma infraestrutura global de datacenters, regiões, redes e pontos de presença que permite disponibilizar serviços em diferentes partes do mundo.
+
+Para visualizar essa infraestrutura, existem dois recursos interativos:
+
+- [Azure Global Infrastructure Experience](https://azure.microsoft.com/en-us/explore/global-infrastructure)
+- [Microsoft Datacenter Globe — Explorar o globo](https://datacenters.microsoft.com/globe/explore)
+
+Essas ferramentas permitem observar a distribuição geográfica da infraestrutura do Azure e compreender como os serviços são disponibilizados globalmente.
+
+### 7.3.1. Geografias (Geographies)
+
+São áreas geográficas que representam mercados distintos e contêm uma ou mais regiões do Azure.
+
+**Características:**
+- Estão relacionadas aos requisitos de residência e localização dos dados.
+- Ajudam a atender requisitos legais e regulatórios de cada território.
+- Podem conter várias regiões do Azure.
+
+### 7.3.2. Regiões (Regions)
+
+São áreas geográficas que possuem um ou mais datacenters conectados por uma infraestrutura de rede de baixa latência.
+
+**Exemplo:**
+- Brazil South — região localizada em São Paulo, Brasil.
+
+As regiões permitem escolher onde os recursos e serviços serão implantados.
+
+**Pontos importantes:**
+- Nem todos os serviços estão disponíveis em todas as regiões.
+- A disponibilidade de recursos varia conforme a região escolhida.
+- A escolha da região pode considerar latência, custos, requisitos legais e disponibilidade dos serviços.
+
+### 7.3.3. Zonas de Disponibilidade (Availability Zones)
+
+São localizações físicas independentes dentro de uma região do Azure.
+
+Cada zona possui infraestrutura própria, incluindo energia, refrigeração e rede.
+
+**Objetivo principal:**
+- Aumentar a disponibilidade dos serviços.
+- Reduzir o impacto de falhas localizadas.
+- Permitir a distribuição de recursos entre zonas diferentes.
+
+**Exemplo prático:**
+
+Uma aplicação pode ser distribuída entre duas ou mais zonas de disponibilidade para continuar funcionando caso uma delas apresente uma falha.
+
+### 7.3.4. Pares de Regiões (Region Pairs)
+
+Algumas regiões do Azure são associadas a outras regiões dentro da mesma geografia, formando pares de regiões.
+
+**Objetivos:**
+- Apoiar estratégias de recuperação de desastres.
+- Facilitar a replicação geográfica de determinados serviços.
+- Ajudar na continuidade dos negócios.
+
+**Atenção para a prova:** nem todos os serviços replicam dados automaticamente entre regiões pareadas. O comportamento depende do serviço e da configuração utilizada.
+
+### 7.3.5. Pontos de Presença (PoPs) e Edge Zones
+
+São componentes da infraestrutura de rede distribuídos geograficamente para aproximar determinados serviços e conteúdos dos usuários finais.
+
+**Objetivo principal:**
+- Reduzir a latência.
+- Melhorar o desempenho de aplicações.
+- Aproximar o processamento ou a entrega de conteúdo dos usuários.
+
+As Edge Zones permitem disponibilizar determinados recursos do Azure mais próximos de grandes centros urbanos ou locais específicos.
+
+### 7.3.6. Rede Global e Cabos Submarinos
+
+A Microsoft mantém uma rede global de fibra óptica que conecta seus datacenters e pontos de presença.
+
+**Características:**
+- Conecta regiões e datacenters globalmente.
+- Utiliza uma infraestrutura privada de rede.
+- Ajuda a melhorar o desempenho e a confiabilidade da comunicação entre os serviços Azure.
+
+Os cabos submarinos fazem parte dessa infraestrutura de conectividade global.
+
+---
+
+## 7.4. Tour Virtual de um Datacenter
+
+A Microsoft disponibiliza experiências virtuais para conhecer a estrutura física de seus datacenters.
+
+Durante a exploração, vale observar os mecanismos de segurança e infraestrutura, como:
+
+- Cercas e controles de acesso físico.
+- Sistemas de autenticação e biometria.
+- Monitoramento e vigilância.
+- Sistemas de energia e geradores.
+- Refrigeração e controle de temperatura.
+
+Esses componentes ajudam a compreender a responsabilidade da Microsoft pela segurança física da infraestrutura.
+
+### Relação com o Modelo de Responsabilidade Compartilhada
+
+A Microsoft é responsável pela proteção da infraestrutura física do Azure, incluindo datacenters, servidores, energia e redes físicas.
+
+O cliente continua responsável por seus dados, identidades, permissões e configurações, conforme o modelo de serviço contratado.
+
+---
+
+## 7.5. Revisão Rápida para a Prova AZ-900
+
+| Conceito | Palavra-chave | Significado |
+|---|---|---|
+| Recursos | Componentes | Máquinas virtuais, bancos de dados e redes. |
+| Grupos de Recursos | Organização | Agrupam recursos relacionados. |
+| Assinaturas | Cobrança | Permitem separar custos e controlar acesso. |
+| Grupos de Gerenciamento | Governança | Organizam várias assinaturas. |
+| Geografias | Residência de dados | Áreas geográficas com requisitos regulatórios. |
+| Regiões | Localização | Áreas que hospedam datacenters do Azure. |
+| Zonas de Disponibilidade | Redundância | Localizações físicas independentes dentro de uma região. |
+| Pares de Regiões | Recuperação | Regiões associadas para apoiar estratégias de continuidade. |
+| PoPs | Conectividade | Pontos de presença na rede global. |
+| Edge Zones | Baixa latência | Aproximam recursos dos usuários. |
+| Rede Global | Conectividade | Conecta datacenters e regiões pelo mundo. |
+
+### Dicas finais para memorizar
+
+- **Assinaturas:** pense em separação de cobrança e controle de acesso.
+- **Grupos de Gerenciamento:** pense em governança aplicada a várias assinaturas.
+- **Grupos de Recursos:** pense em organização de recursos relacionados.
+- **Regiões:** pense em localização geográfica dos serviços.
+- **Zonas de Disponibilidade:** pense em datacenters fisicamente independentes dentro de uma região.
+- **Pares de Regiões:** pense em recuperação de desastres e replicação geográfica.
+- **Edge Zones:** pense em proximidade do usuário e redução de latência.
+- **Geografias:** pense em residência de dados e requisitos legais.
