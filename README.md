@@ -725,3 +725,60 @@ Os contêineres são ambientes leves e isolados que compartilham o kernel do SO 
 - **Azure RBAC:** Controle granular de permissões com herança na hierarquia (grupos de gerenciamento, assinaturas, grupos de recursos, recursos).
 - **Defesa em Camadas:** Isola ataques entre camadas para reduzir o raio de impacto.
 - **Microsoft Defender para Nuvem:** Monitoramento, recomendações, detecção de ameaças, proteção contra malware e acesso *just-in-time* (inclui avaliação gratuita de 30 dias).
+
+# Modulo 03 — Gerenciamento e Governança
+
+## 1. Gerenciamento de Custos
+
+### 1.1. Fatores que Influenciam os Custos
+
+- **Tipos de recursos:** Os custos variam conforme o recurso e os medidores de uso associados.
+- **Consumo:** Principal gerador de custos no modelo *pay-as-you-go*.
+- **Manutenção:** Monitorar e desligar recursos ociosos ou subutilizados (ex.: VMs sem uso) reduz desperdícios.
+- **Área geográfica:** Valores mudam por região devido a impostos locais e infraestrutura.
+- **Tráfego de rede:** Entradas costumam ser gratuitas; saídas e tráfego entre recursos seguem zonas de cobrança.
+- **Assinatura:** Tipo e ofertas da conta (ex.: avaliação gratuita) alteram os valores cobrados.
+
+### 1.2. Ferramentas de Estimativa e Controle
+
+- **Azure Marketplace:** Catálogo com mais de 10 mil soluções de terceiros certificadas (contêineres, imagens, ferramentas de deploy).
+  > **Dica de Prova:** Recursos de terceiros no Marketplace não têm suporte nativo da Microsoft; em falhas, acione o suporte do fabricante.
+- **Calculadora de Preços (Pricing Calculator):** Simula custos estimados por região, camada, cobrança, suporte, ofertas e preços de dev/teste (não é a fatura final).
+- **Calculadora de TCO:** Compara custos da infraestrutura local (*on-premises*) com o uso do Azure.
+- **Gerenciamento de Custos (Cost Management):** Relatórios de cobrança, enriquecimento de dados, orçamentos (*budgets*), alertas de limite e recomendações de economia.
+
+### 1.3. Marcas (Tags)
+
+- Metadados em pares **nome-valor** para organizar recursos (ex.: centro de custos, ambiente, dono).
+- Facilitam relatórios financeiros e taxonomias.
+  > **Dica de Prova:** Tags **não são obrigatórias** e **não são herdadas** automaticamente.
+
+---
+
+## 2. Governança e Conformidade
+
+### 2.1. Azure Policy
+
+- Aplica padrões organizacionais e avalia conformidade em escala sobre **recursos** (não sobre usuários).
+- **Precedência:** Sobrepõe-se a permissões de acesso — mesmo um **Owner** não cria recursos em regiões ou tipos bloqueados pela política.
+- **Escopo e herança:** Atua em grupos de gerenciamento, assinaturas e grupos de recursos, propagando-se aos níveis inferiores.
+- **Avaliação e remediação:** Audita recursos existentes, bloqueia criações fora do padrão e aplica correções (ex.: inserir tags).
+
+### 2.2. Bloqueios de Recursos (Resource Locks)
+
+- Protegem recursos contra exclusão ou modificação acidental em assinaturas, grupos de recursos ou itens individuais.
+  > **Dicas de Prova:**
+  > - Bloqueios **são herdados** no grupo de recursos (ao contrário das tags).
+  > - Um bloqueio de exclusão não impede mover o bloqueio para outro grupo de recursos.
+
+### 2.3. Portal de Confiança do Serviço (Service Trust Portal)
+
+- Repositório central com relatórios de auditoria independentes, certificações, protocolos e documentação de conformidade da Microsoft.
+- Atende equipes jurídicas, auditoria, órgãos reguladores e arquitetura (ex.: apoio a exceções regulatórias, residência de dados e criptografia).
+
+### 2.4. Microsoft Purview
+
+- Conjunto voltado a segurança, risco e conformidade de dados em ambientes locais, multinuvem, SaaS e Microsoft 365/IA.
+- Inclui descoberta automatizada, classificação de dados sensíveis, linhagem de dados, DLP, retenção e *Compliance Manager*.
+- **Nota de atualização (fim de 2026):** A frente de Governança de Dados do Purview (catálogo clássico / *Unified Catalog*) teve descontinuação anunciada com fim de suporte em 12 de novembro de 2027; o foco contínuo permanece em segurança e conformidade (com catálogo migrando para o ecossistema Microsoft Fabric / OneLake).
+- **Foco em provas:** Em administração de infraestrutura (AZ-104), o peso maior recai sobre **Azure Policy**, **RBAC** e **Microsoft Defender for Cloud**; o **Purview** aparece em dados sensíveis, DLP e conformidade de informações.
