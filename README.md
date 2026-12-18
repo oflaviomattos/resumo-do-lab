@@ -602,3 +602,126 @@ O cliente continua responsável por seus dados, identidades, permissões e confi
 - **Pares de Regiões:** pense em recuperação de desastres e replicação geográfica.
 - **Edge Zones:** pense em proximidade do usuário e redução de latência.
 - **Geografias:** pense em residência de dados e requisitos legais.
+
+# Modulo 02 — Serviços de Computação e Rede do Azure
+
+## 1. Serviços de Computação e Máquinas Virtuais (VMs)
+
+- **Computação do Azure:** Serviço sob demanda que fornece infraestrutura de computação (discos, processadores, memória, rede e sistemas operacionais).
+- **Máquinas Virtuais (VMs):** Emulações de software de computadores físicos (Windows ou Linux) com CPU virtual, memória, armazenamento e rede.
+- **Modelo de Nuvem:** Oferta de **IaaS** com controle total sobre o ambiente e o sistema operacional. Ideal para migrações *lift-and-shift*.
+
+### 1.1. Conjuntos de Dimensionamento de VMs (VM Scale Sets)
+
+- Criam e gerenciam um grupo de VMs idênticas com balanceamento de carga.
+- Escalam automaticamente (para cima ou para baixo) conforme a demanda ou agenda definida.
+
+### 1.2. Conjuntos de Disponibilidade de VMs (Availability Sets)
+
+Protegem contra falhas de hardware e manutenções planejadas dentro de um datacenter, sem custo adicional (você paga apenas pelas VMs).
+
+- **Domínio de Falha (Fault Domain — FD):** Hardware físico compartilhado (rack, energia, switch). Colunas verticais (`FD 0`, `FD 1`, `FD 2`).
+- **Domínio de Atualização (Update Domain — UD):** Grupos de VMs reiniciados juntos em manutenções planejadas. O Azure reinicia um UD por vez para evitar indisponibilidade total.
+
+### 1.3. Área de Trabalho Virtual do Azure (Azure Virtual Desktop — AVD)
+
+- Virtualização de desktops e aplicativos na nuvem, acessível por navegador ou aplicativo.
+- Suporta múltiplas sessões simultâneas e reduz o risco de exposição de dados em dispositivos físicos.
+
+## 2. Contêineres, Serverless e Aplicativos Web
+
+Os contêineres são ambientes leves e isolados que compartilham o kernel do SO do host e iniciam em segundos (ex.: **Docker**).
+
+| Serviço | Modelo | Melhor Cenário de Uso |
+|---|---|---|
+| **Azure Container Instances (ACI)** | PaaS | Tarefas isoladas, testes rápidos e cargas simples. |
+| **Azure Container Apps** | PaaS | Balanceamento de carga e autoscaling sem gerenciar Kubernetes. |
+| **Azure Kubernetes Service (AKS)** | PaaS (Gerenciado) | Orquestração complexa, microsserviços e grande escala. |
+| **Azure Functions** | PaaS / Serverless | Execução orientada a eventos sem custo em ociosidade. |
+| **Azure App Service** | PaaS | Sites e APIs gerenciados (.NET, Node.js, Java, Python, PHP). |
+
+> **Dica de Prova:** Contêineres + balanceamento de carga + autoscaling sem orquestração complexa = **Azure Container Apps**.
+
+## 3. Redes Virtuais e Conectividade Híbrida
+
+### 3.1. Rede Virtual do Azure (VNet)
+
+- **Sub-redes:** Segmentam a VNet conforme a arquitetura.
+- **Endpoints:** Públicos (acessíveis pela internet) ou privados (restritos à rede).
+- **VNet Peering:** Conecta VNets diretamente (por padrão, VNets são isoladas).
+
+> **Dica de Arquitetura:** Evite sobreposição de faixas IP (IP overlap) entre VNets ou entre nuvem e ambiente local.
+
+### 3.2. Conectividade Híbrida
+
+| Solução | Tipo de Conexão | Características Principais |
+|---|---|---|
+| **Gateway de VPN** | Túnel criptografado sobre internet pública | IPsec/IKE Site-to-Site; menor custo inicial. |
+| **Azure ExpressRoute** | Conexão privada e dedicada | Linha via parceiro até a borda da Microsoft; menor latência e maior segurança. |
+
+> **Dica de Prova:** É possível combinar **ExpressRoute** e **VPN Gateway** para contingência (*failover*) ou criptografia adicional.
+
+### 3.3. DNS do Azure
+
+- Resolução de nomes em rede global com **Anycast**.
+- Integração com **Azure RBAC**, logs, zonas privadas e registros de alias.
+
+---
+
+# Modulo 03 — Armazenamento, Identidade e Segurança
+
+## 1. Armazenamento (Azure Storage Account)
+
+- Contêiner lógico para dados com nome globalmente exclusivo (3 a 24 caracteres, minúsculas e números) e endpoints HTTP/HTTPS.
+- Ao criar, define-se o desempenho (**Standard/Premium**) e a redundância.
+
+### 1.1. Redundância e Alta Disponibilidade
+
+| Sigla | Cópias | Escopo | Quando Usar / Ponto de Prova |
+|---|---|---|---|
+| **LRS** | 3 | Mesmo datacenter (1 região) | Menor custo; dev/teste ou dados recriáveis. |
+| **ZRS** | 3 | 3 zonas na mesma região | Gravação síncrona; resiste à perda de um datacenter. |
+| **GRS** | 6 | 3 primária (LRS) + 3 secundária (LRS) | Replicação assíncrona; *failover* em falha regional. |
+| **GZRS** | 6 | 3 zonas (ZRS) + 3 secundária (LRS) | Máxima resiliência combinando zonas e região secundária. |
+
+> **Nota:** Variações **RA-GRS** e **RA-GZRS** adicionam leitura na região secundária antes de um *failover*.
+
+### 1.2. Tipos de Serviço de Armazenamento
+
+- **Blob Storage:** Objetos e dados não estruturados (imagens, vídeos, logs, backups, sites estáticos).
+- **Azure Files:** Compartilhamentos gerenciados via SMB/NFS.
+- **Azure Queues:** Filas para comunicação assíncrona entre componentes.
+- **Azure Tables:** Armazenamento NoSQL chave/valor sem esquema rígido.
+- **Azure Disks:** Discos em bloco anexados a VMs.
+
+### 1.3. Camadas de Acesso (Access Tiers)
+
+| Camada | Frequência | Retenção Mínima | Custo Armazenamento vs. Acesso |
+|---|---|---|---|
+| **Hot** | Diária | Nenhuma | Armazenamento maior; leitura mais barata. |
+| **Cool** | Pouco frequente | 30 dias | Armazenamento menor; leitura mais cara. |
+| **Cold** | Rara | 90 dias | Ainda mais barato armazenar; leitura mais cara. |
+| **Archive** | Muito rara / backup | 180 dias | Mais barato; exige reidratação (*restore*) antes da leitura. |
+
+## 2. Migração e Gerenciamento de Arquivos
+
+- **Azure Migrate:** Descoberta, avaliação e migração unificada de cargas locais.
+- **Azure Data Box:** Dispositivo físico criptografado (até 80 TB no padrão) para transferências offline.
+- **AzCopy:** CLI de alta performance para cópia e sincronização unidirecional.
+- **Azure Storage Explorer:** Interface gráfica multiplataforma (baseada no AzCopy).
+- **Azure File Sync:** Sincronização bidirecional com *Cloud Tiering* (mantém ponteiros locais para arquivos antigos e baixa sob demanda).
+
+## 3. Identidade, Acesso e Segurança
+
+### 3.1. Microsoft Entra ID e Conceitos Chave
+
+- Gerenciamento de identidades e acessos na nuvem (SSO, B2B, B2C, gestão de dispositivos).
+- **Autenticação (AuthN):** Verifica quem é a identidade (credenciais, **MFA** — algo que você sabe, possui ou é).
+- **Autorização (AuthZ):** Define o que a identidade pode fazer.
+- **Acesso Condicional:** Avalia sinais (usuário, IP, dispositivo, app, risco) para liberar ou bloquear acesso.
+
+### 3.2. RBAC e Defesa em Profundidade
+
+- **Azure RBAC:** Controle granular de permissões com herança na hierarquia (grupos de gerenciamento, assinaturas, grupos de recursos, recursos).
+- **Defesa em Camadas:** Isola ataques entre camadas para reduzir o raio de impacto.
+- **Microsoft Defender para Nuvem:** Monitoramento, recomendações, detecção de ameaças, proteção contra malware e acesso *just-in-time* (inclui avaliação gratuita de 30 dias).
