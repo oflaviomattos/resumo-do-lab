@@ -782,3 +782,113 @@ Os contêineres são ambientes leves e isolados que compartilham o kernel do SO 
 - Inclui descoberta automatizada, classificação de dados sensíveis, linhagem de dados, DLP, retenção e *Compliance Manager*.
 - **Nota de atualização (fim de 2026):** A frente de Governança de Dados do Purview (catálogo clássico / *Unified Catalog*) teve descontinuação anunciada com fim de suporte em 12 de novembro de 2027; o foco contínuo permanece em segurança e conformidade (com catálogo migrando para o ecossistema Microsoft Fabric / OneLake).
 - **Foco em provas:** Em administração de infraestrutura (AZ-104), o peso maior recai sobre **Azure Policy**, **RBAC** e **Microsoft Defender for Cloud**; o **Purview** aparece em dados sensíveis, DLP e conformidade de informações.
+
+# Modulo 03 — Gerenciamento e Governança
+
+## 1. Gerenciamento de Custos
+
+### 1.1. Fatores que Influenciam os Custos
+
+- **Tipos de recursos:** Os custos variam conforme o recurso e os medidores de uso associados.
+- **Consumo:** Principal gerador de custos no modelo *pay-as-you-go*.
+- **Manutenção:** Monitorar e desligar recursos ociosos ou subutilizados (ex.: VMs sem uso) reduz desperdícios.
+- **Área geográfica:** Valores mudam por região devido a impostos locais e infraestrutura.
+- **Tráfego de rede:** Entradas costumam ser gratuitas; saídas e tráfego entre recursos seguem zonas de cobrança.
+- **Assinatura:** Tipo e ofertas da conta (ex.: avaliação gratuita) alteram os valores cobrados.
+
+### 1.2. Ferramentas de Estimativa e Controle
+
+- **Azure Marketplace:** Catálogo com mais de 10 mil soluções de terceiros certificadas (contêineres, imagens, ferramentas de compilação e *deploy*).
+  > **Dica de Prova:** Recursos de terceiros no Marketplace não têm suporte nativo da Microsoft; em falhas, acione o suporte do fabricante.
+- **Calculadora de Preços (Pricing Calculator):** Simula custos estimados por região, camada, cobrança, suporte, ofertas e preços de dev/teste (não é a fatura final).
+- **Calculadora de TCO:** Compara custos da infraestrutura local (*on-premises*) com o uso do Azure.
+- **Gerenciamento de Custos (Cost Management):** Relatórios de cobrança, enriquecimento de dados, orçamentos (*budgets*), alertas de limite e recomendações de economia.
+
+### 1.3. Marcas (Tags)
+
+- Metadados em pares **nome-valor** para organizar recursos em taxonomias (ex.: centro de custos, ambiente, dono).
+- Facilitam relatórios financeiros e consolidação de cobrança.
+  > **Dica de Prova:** Tags **não são obrigatórias** e **não são herdadas** automaticamente.
+
+---
+
+## 2. Governança e Conformidade
+
+### 2.1. Azure Policy
+
+- Aplica padrões organizacionais e avalia conformidade em escala sobre **recursos** (não sobre usuários).
+- **Precedência:** Sobrepõe-se a permissões de acesso — mesmo um **Owner** não cria recursos em regiões ou tipos bloqueados pela política.
+- **Escopo e herança:** Atua em grupos de gerenciamento, assinaturas e grupos de recursos, propagando-se aos níveis inferiores.
+- **Avaliação e remediação:** Audita recursos existentes, bloqueia criações fora do padrão e aplica correções (ex.: inserir tags).
+
+### 2.2. Bloqueios de Recursos (Resource Locks)
+
+- Protegem recursos contra exclusão ou modificação acidental em assinaturas, grupos de recursos ou itens individuais.
+  > **Dicas de Prova:**
+  > - Bloqueios **são herdados** no grupo de recursos (ao contrário das tags).
+  > - Um bloqueio de exclusão não impede mover o bloqueio para outro grupo de recursos.
+
+### 2.3. Portal de Confiança do Serviço (Service Trust Portal)
+
+- Repositório central com relatórios de auditoria independentes, certificações, protocolos e documentação de conformidade da Microsoft.
+- Atende equipes jurídicas, auditoria, órgãos reguladores e arquitetura (ex.: apoio a exceções regulatórias, residência de dados e criptografia).
+- **Foco de prova:** No AZ-900, diferencia-se do *Trust Center* (visão geral) e do **Microsoft Purview** (governança/segurança de dados). No AZ-104, apoia evidências de conformidade e decisões de arquitetura.
+
+### 2.4. Microsoft Purview
+
+- Conjunto voltado a segurança, risco e conformidade de dados em ambientes locais, multinuvem, SaaS e Microsoft 365/IA.
+- Inclui descoberta automatizada, classificação de dados sensíveis, linhagem de dados, DLP, retenção e *Compliance Manager*.
+- **Nota de atualização (fim de 2026):** A frente de Governança de Dados do Purview (catálogo clássico / *Unified Catalog*) teve descontinuação anunciada com fim de suporte em 12 de novembro de 2027; o foco contínuo permanece em segurança e conformidade (com catálogo migrando para o ecossistema Microsoft Fabric / OneLake).
+- **Foco em provas:** Em administração de infraestrutura (AZ-104), o peso maior recai sobre **Azure Policy**, **RBAC** e **Microsoft Defender for Cloud**; o **Purview** entra em dados sensíveis, DLP e conformidade de informações.
+
+---
+
+## 3. Ferramentas de Implantação de Recursos
+
+- **Interfaces de acesso:** Portal do Azure, Azure CLI, PowerShell, REST APIs e SDKs.
+
+### 3.1. Azure Arc
+
+- Estende o plano de controle e a governança do Azure para recursos fora do Azure, como servidores *on-premises*, borda (*edge*) e outras nuvens (ex.: AWS e GCP).
+- Permite aplicar políticas nativas da Microsoft (como **Azure Policy**), RBAC, monitoramento e inventário unificado nesses ambientes externos.
+  > **Dica de Prova:** O Azure Arc **não** substitui a gestão nativa de recursos que já estão dentro do Azure; o foco dele é trazer recursos externos para a mesma governança.
+
+### 3.2. Azure Resource Manager (ARM)
+
+- Camada de gerenciamento centralizada do Azure que recebe, autentica, autoriza e encaminha todas as requisições para criar, atualizar ou excluir recursos.
+- Padroniza o comportamento entre **Portal do Azure**, **Azure CLI**, **PowerShell**, **REST APIs** e **SDKs** — toda solicitação passa pela mesma API de controle.
+- Integra governança em cada operação: valida **Azure RBAC**, avalia **Azure Policy**, respeita **bloqueios de recursos** e registra **tags** no ciclo de vida dos recursos.
+- Suporta **Infraestrutura como Código (IaC)** por sintaxe declarativa com **ARM templates** (JSON) e **Bicep** para implantações repetíveis e consistentes.
+  > **Dica de Prova:** O ARM atua como o ponto único de entrada (plano de controle) que traduz comandos de qualquer ferramenta em chamadas aos provedores de recursos (ex.: `Microsoft.Compute`, `Microsoft.Storage`), garantindo consistência e conformidade.
+
+### 3.3. Infraestrutura como Código (IaC), Modelos do ARM e Bicep
+
+- **Infraestrutura como Código (IaC):** Provisiona e configura ambientes por código, garantindo consistência na implantação e gerenciamento em escala em todo o ecossistema de nuvem.
+- **Modelos do ARM (ARM Templates):** Arquivos **JSON** com **sintaxe declarativa** (você descreve o estado final desejado, sem escrever comandos imperativos passo a passo) para implantar recursos no Azure.
+  - **Características:** Resultados repetitivos (idempotência), orquestração de dependências, composição em arquivos modulares, validação pré-implantação integrada e exportação de modelos a partir de recursos existentes.
+- **Bicep:** Linguagem específica de domínio (DSL) nativa da Microsoft com sintaxe mais limpa e legível que o JSON puro para automação de recursos.
+  > **Dica de Prova:** O **Bicep** não substitui o **Azure Resource Manager** — ele compila para modelos ARM e atua como camada de abstração mais amigável para escrever e manter implantações.
+
+---
+
+## 4. Ferramentas de Monitoramento
+
+### 4.1. Assistente do Azure (Azure Advisor)
+
+- Analisa recursos implantados e gera recomendações baseadas em boas práticas para otimizar o ambiente.
+- **Pilares:** Confiabilidade, Segurança, Desempenho, Custo e Excelência operacional.
+- Ajuda a identificar desvios de conformidade e oportunidades de ajuste antes de incidentes.
+
+### 4.2. Integridade do Serviço do Azure (Azure Service Health)
+
+- Conjunto de visões que informa o estado operacional da plataforma em diferentes níveis de escopo:
+  - **Status do Azure:** Visão global da integridade de todos os serviços em todas as regiões.
+  - **Integridade do Serviço (*Service Health*):** Visão personalizada dos serviços e regiões que você utiliza (ignora incidentes em áreas não usadas).
+  - **Integridade do Recurso (*Resource Health*):** Estado individual de cada recurso específico do seu ambiente.
+
+### 4.3. Azure Monitor
+
+- Coleta, analisa e reage a dados de telemetria de recursos na nuvem e em ambientes locais (*on-premises*).
+- Maximiza disponibilidade e desempenho por meio de métricas, logs, alertas e automação.
+
+> **Dica de Prova:** **Advisor** = recomendações proativas; **Status do Azure** = visão global; **Service Health** = impacto na sua conta; **Resource Health** = um recurso específico; **Monitor** = telemetria, métricas e alertas.
